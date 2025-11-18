@@ -1,0 +1,10 @@
+---
+description: Always run Python scripts through the uv-managed virtualenv
+globs:
+alwaysApply: true
+---
+
+- Install and manage virtual environments with `uv venv .venv` (never `python -m venv`).
+- Activate tooling via `uv pip` for dependency operations (install, sync, upgrade).
+- Execute any Python script or module with `uv run python ...` to ensure the uv venv is used.
+- If a script assumes `python`, wrap it with `uv run` instead of calling the interpreter directly.

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qwen3-VL Detection UI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <section class="panel form-panel">
+      <h1>Open Vocabulary Detection</h1>
+      <p class="subtext">Upload your own image or pick a sample, describe what to detect, and view instant visualizations.</p>
+      <form id="detect-form">
+        <label for="image-input">Select image or video</label>
+        <input type="file" id="image-input" name="file" accept="image/*,video/*" />
+
+        <div class="selected-source">
+          <strong>Selected source:</strong> <span id="selected-source">None</span>
+        </div>
+
+        <label for="target-input">Describe what to detect</label>
+        <input type="text" id="target-input" name="target" placeholder="e.g. yellow taxi" list="target-suggestions" required />
+        <datalist id="target-suggestions"></datalist>
+
+        <label for="max-tokens">Max new tokens</label>
+        <input type="number" id="max-tokens" name="max_new_tokens" min="64" max="2048" value="512" />
+
+        <button type="submit">Run Detection</button>
+      </form>
+
+      <section class="samples">
+        <h2>Sample Media</h2>
+        <div id="sample-grid" class="sample-grid"></div>
+      </section>
+    </section>
+
+    <section class="panel preview-panel">
+      <h2>Media Preview</h2>
+      <p class="subtext">Original and annotated outputs appear side-by-side after selecting a source.</p>
+      <div class="preview-grid">
+        <div class="preview-card">
+          <h3>Original</h3>
+          <div class="preview-media-shell">
+            <img
+              id="original-preview-image"
+              class="preview-media"
+              alt="Original preview will appear here."
+            />
+            <video
+              id="original-preview-video"
+              class="preview-media"
+              controls
+              loop
+              muted
+              playsinline
+              hidden
+            ></video>
+          </div>
+        </div>
+        <div class="preview-card">
+          <h3>Detections</h3>
+          <div class="preview-media-shell">
+            <img
+              id="annotated-preview-image"
+              class="preview-media"
+              alt="Annotated preview will appear here."
+            />
+            <video
+              id="annotated-preview-video"
+              class="preview-media"
+              controls
+              loop
+              muted
+              playsinline
+              hidden
+            ></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel results">
+      <h2>Response</h2>
+      <div id="progress-status" class="progress-status" hidden>
+        <span id="progress-text">Processing video frames...</span>
+      </div>
+      <div id="download-area" class="download-area" hidden>
+        <a
+          id="result-download-link"
+          class="download-link"
+          href="#"
+          download
+        >Download detection result</a>
+      </div>
+      <pre id="response-output">Submit a request to see structured results here.</pre>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+
+</html>
+

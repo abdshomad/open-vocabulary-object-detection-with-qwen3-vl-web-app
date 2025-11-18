@@ -1,0 +1,255 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+a {
+  color: #38bdf8;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 2rem;
+  justify-content: center;
+}
+
+.panel {
+  background: #1e293b;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: min(460px, 100%);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.form-panel {
+  flex: 1 1 360px;
+}
+
+.preview-panel,
+.results {
+  flex: 1 1 520px;
+}
+
+.panel h1,
+.panel h2 {
+  margin-top: 0;
+  color: #f8fafc;
+}
+
+.subtext {
+  color: #cbd5f5;
+  font-size: 0.9rem;
+  margin-top: -0.4rem;
+  margin-bottom: 1rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+label {
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+input[type="file"],
+input[type="text"],
+input[type="number"] {
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.5rem;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+input[type="file"] {
+  padding: 0.25rem;
+}
+
+button {
+  border: none;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #6366f1, #14b8a6);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+}
+
+.selected-source {
+  font-size: 0.85rem;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.4rem;
+}
+
+.sample-grid {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  margin-top: 0.75rem;
+}
+
+.sample-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: #0f172a;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: border 0.2s ease, transform 0.2s ease;
+  text-align: left;
+  position: relative;
+}
+
+.sample-card:hover {
+  border-color: #475569;
+  transform: translateY(-2px);
+}
+
+.sample-card.video::after {
+  content: "▶";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #f8fafc;
+  pointer-events: none;
+}
+
+.sample-card img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 0.6rem;
+}
+
+.sample-card span {
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.preview-card {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #334155;
+}
+
+.preview-card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.preview-media-shell {
+  position: relative;
+}
+
+.preview-media {
+  width: 100%;
+  min-height: 180px;
+  background: repeating-linear-gradient(
+    45deg,
+    #0f172a,
+    #0f172a 10px,
+    #111a2f 10px,
+    #111a2f 20px
+  );
+  border-radius: 0.5rem;
+  object-fit: contain;
+  border: 1px dashed #475569;
+}
+
+.preview-media[src=""] {
+  opacity: 0.4;
+}
+
+.preview-media[hidden] {
+  display: none;
+}
+
+.progress-status {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #334155;
+  font-size: 0.85rem;
+}
+
+.download-area {
+  margin-bottom: 0.75rem;
+}
+
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid #475569;
+  color: #e2e8f0;
+  text-decoration: none;
+  background: rgba(15, 23, 42, 0.6);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.download-link:hover {
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.results {
+  width: min(960px, 100%);
+}
+
+pre {
+  background: #0f172a;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  overflow: auto;
+  max-height: 75vh;
+  border: 1px solid #334155;
+}
+
+#response-output {
+  font-size: 0.9rem;
+}
+
