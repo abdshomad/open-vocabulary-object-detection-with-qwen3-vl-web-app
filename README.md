@@ -1,0 +1,1 @@
+# open-vocabulary-object-detection-with-qwen3-vl-web-app
